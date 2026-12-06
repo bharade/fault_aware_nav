@@ -1,0 +1,129 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/CementTiles.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/robotis/turtlebot/protos/TurtleBot3Burger.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/devices/robotis/protos/RobotisLds01.proto"
+
+WorldInfo {
+  title "Industrial Dual-Corridor Inspection Facility"
+  basicTimeStep 20
+}
+Viewpoint {
+  orientation -0.35 0.35 0.87 1.8
+  position 0 -10 10
+}
+TexturedBackground {
+  texture "factory"
+  skybox FALSE
+}
+TexturedBackgroundLight {
+}
+Floor {
+  size 10 8
+  tileSize 1 1
+  appearance CementTiles {
+  }
+}
+
+TurtleBot3Burger {
+  translation -3.5 -1.7 0
+  rotation 0 0 1 0
+  controller "<extern>"
+  controllerArgs [
+    ""
+  ]
+  extensionSlot [
+    Solid {
+      name "imu_link"
+    }
+    GPS {
+    }
+    InertialUnit {
+      name "inertial_unit"
+    }
+    RobotisLds01 {
+    }
+    Camera {
+      name "camera"
+      translation 0.06 0 0.12
+      width 320
+      height 240
+      fieldOfView 1.047
+    }
+  ]
+}
+
+# Outer perimeter walls (10m x 8m)
+DEF NORTH_WALL Solid {
+  translation 0 4.0 0.5
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.55 0.58 0.62 roughness 0.8 metalness 0.1 }
+      geometry Box { size 10.2 0.2 1.0 }
+    }
+  ]
+  name "north_wall"
+  boundingObject Box { size 10.2 0.2 1.0 }
+}
+DEF SOUTH_WALL Solid {
+  translation 0 -4.0 0.5
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.55 0.58 0.62 roughness 0.8 metalness 0.1 }
+      geometry Box { size 10.2 0.2 1.0 }
+    }
+  ]
+  name "south_wall"
+  boundingObject Box { size 10.2 0.2 1.0 }
+}
+DEF WEST_WALL Solid {
+  translation -5.0 0 0.5
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.55 0.58 0.62 roughness 0.8 metalness 0.1 }
+      geometry Box { size 0.2 8.2 1.0 }
+    }
+  ]
+  name "west_wall"
+  boundingObject Box { size 0.2 8.2 1.0 }
+}
+DEF EAST_WALL Solid {
+  translation 5.0 0 0.5
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.55 0.58 0.62 roughness 0.8 metalness 0.1 }
+      geometry Box { size 0.2 8.2 1.0 }
+    }
+  ]
+  name "east_wall"
+  boundingObject Box { size 0.2 8.2 1.0 }
+}
+
+# Central machine bay (separates short South corridor from wider North corridor)
+DEF CENTRAL_BAY Solid {
+  translation 0 0.2 0.5
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.82 0.52 0.15 roughness 0.6 metalness 0.2 }
+      geometry Box { size 3.6 2.0 1.0 }
+    }
+  ]
+  name "central_bay"
+  boundingObject Box { size 3.6 2.0 1.0 }
+}
+
+# South storage bay (narrows South corridor to 1.8m wide: y in [-2.6, -0.8])
+DEF SOUTH_BAY Solid {
+  translation 0 -3.3 0.5
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.35 0.45 0.55 roughness 0.7 metalness 0.2 }
+      geometry Box { size 3.6 1.4 1.0 }
+    }
+  ]
+  name "south_bay"
+  boundingObject Box { size 3.6 1.4 1.0 }
+}
